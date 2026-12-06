@@ -37,6 +37,8 @@
     .section h2 { margin: 0 0 16px; color: var(--gold-light); font-size: 1.35rem; text-align: center; }
     .mp4-wrap { display: flex; justify-content: center; }
     .mp4-wrap video { display: block; max-width: 100%; height: auto; border-radius: 14px; background: #000; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+    .gif-wrap { display: flex; justify-content: center; }
+    .gif-wrap img { display: block; max-width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
     .animation-link { display: block; width: min(420px, 100%); margin: 0 auto; text-align: center; }
     .animation-link img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.35); transition: transform .2s ease; }
     .animation-link:hover img { transform: translateY(-3px); }
@@ -78,12 +80,12 @@
       </div>
     </section>
 
-<section class="section" aria-label="3693D GIF">
+    <section class="section" aria-label="3693D GIF">
       <div class="gif-wrap">
-        <img src="https://raw.githubusercontent.com/earthwealthgod/my-website/main/3693D.gif" alt="3693D 動畫" loading="eager">
+        <img id="gif-3693d" src="https://raw.githubusercontent.com/earthwealthgod/my-website/main/3693D.gif" alt="3693D 動畫" loading="eager">
       </div>
     </section>
-    
+
     <section class="section" aria-labelledby="animation-title">
       <h2 id="animation-title">動畫介紹</h2>
       <a class="animation-link" href="https://drive.google.com/uc?id=1-CyMl19jEO2rWZrlGt4Tm6LUKjU37hVp" target="_blank" rel="noopener noreferrer">
@@ -149,7 +151,7 @@
     const v = document.getElementById('draw-video');
     function setHalfOriginalSize() {
       if (v.videoWidth && v.videoHeight) {
-        v.style.width = (v.videoWidth / 4) + 'px';
+        v.style.width = (v.videoWidth / 2) + 'px';
         v.style.height = 'auto';
       }
     }
@@ -159,7 +161,7 @@
       v.addEventListener('loadedmetadata', setHalfOriginalSize, { once: true });
     }
 
-   const g = document.getElementById('gif-3693d');
+    const g = document.getElementById('gif-3693d');
     function setHalfGifSize() {
       if (g.naturalWidth && g.naturalHeight) {
         g.style.width = (g.naturalWidth / 2) + 'px';
@@ -171,8 +173,7 @@
     } else {
       g.addEventListener('load', setHalfGifSize, { once: true });
     }
-    
-    
   </script>
 </body>
 </html>
+A
