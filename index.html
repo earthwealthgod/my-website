@@ -68,6 +68,22 @@
 <p class="subtitle">וינסנט  + סון + וינג + ייק</p>
     </header>
 
+  <script>
+    const v = document.getElementById('draw-video');
+    function setHalfOriginalSize() {
+      if (v.videoWidth && v.videoHeight) {
+        v.style.width = (v.videoWidth / 2) + 'px';
+        v.style.height = 'auto';
+      }
+    }
+    if (v.readyState >= 1) {
+      setHalfOriginalSize();
+    } else {
+      v.addEventListener('loadedmetadata', setHalfOriginalSize, { once: true });
+    }
+  </script>
+
+    
 <section class="section" aria-label="3692D-draw MP4">
       <div class="mp4-wrap">
         <video autoplay loop muted playsinline controls>
@@ -137,20 +153,6 @@
     <footer>門口土地財神® · Earth Wealth God</footer>
   </main>
 
-  <script>
-    const v = document.getElementById('draw-video');
-    function setHalfOriginalSize() {
-      if (v.videoWidth && v.videoHeight) {
-        v.style.width = (v.videoWidth / 2) + 'px';
-        v.style.height = 'auto';
-      }
-    }
-    if (v.readyState >= 1) {
-      setHalfOriginalSize();
-    } else {
-      v.addEventListener('loadedmetadata', setHalfOriginalSize, { once: true });
-    }
-  </script>
 
   
 </body>
