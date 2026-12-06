@@ -35,6 +35,8 @@
     .subtitle { margin: 8px auto 0; max-width: 650px; color: var(--muted); font-size: 1.05rem; }
     .section { margin: 24px 0; padding: clamp(18px, 4vw, 30px); border: 1px solid var(--line); border-radius: 20px; background: rgba(36,29,20,.88); box-shadow: 0 14px 40px rgba(0,0,0,.2); }
     .section h2 { margin: 0 0 16px; color: var(--gold-light); font-size: 1.35rem; text-align: center; }
+    .mp4-wrap { display: flex; justify-content: center; }
+    .mp4-wrap video { display: block; max-width: 100%; height: auto; border-radius: 14px; background: #000; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
     .animation-link { display: block; width: min(420px, 100%); margin: 0 auto; text-align: center; }
     .animation-link img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.35); transition: transform .2s ease; }
     .animation-link:hover img { transform: translateY(-3px); }
@@ -64,34 +66,18 @@
       <p class="subtitle">The ONE in the Earth and only legal 'God' cheque human signer in East Asia</p>
       <p class="subtitle">東方亞洲唯一法庭認可銀行戶口 - 神支票簽署人</p>
       <p class="subtitle">His name is Saints be anointed 膏至聖者Messiah (Holy Bible WYC ver Dainel 9:24) = 70x7 = 490</p>
-<p class="subtitle">120 + 69 + 116 + 185 = 490</p>
-<p class="subtitle">וינסנט  + סון + וינג + ייק</p>
+      <p class="subtitle">120 + 69 + 116 + 185 = 490</p>
+      <p class="subtitle">וינסנט  + סון + וינג + ייק</p>
     </header>
 
-  <script>
-    const v = document.getElementById('draw-video');
-    function setHalfOriginalSize() {
-      if (v.videoWidth && v.videoHeight) {
-        v.style.width = (v.videoWidth / 2) + 'px';
-        v.style.height = 'auto';
-      }
-    }
-    if (v.readyState >= 1) {
-      setHalfOriginalSize();
-    } else {
-      v.addEventListener('loadedmetadata', setHalfOriginalSize, { once: true });
-    }
-  </script>
-
-    
-<section class="section" aria-label="3692D-draw MP4">
+    <section class="section" aria-label="3692D-draw MP4">
       <div class="mp4-wrap">
-        <video autoplay loop muted playsinline controls>
+        <video id="draw-video" autoplay loop muted playsinline controls>
           <source src="https://raw.githubusercontent.com/earthwealthgod/my-website/main/3692D-draw.mp4" type="video/mp4">
         </video>
       </div>
     </section>
-    
+
     <section class="section" aria-labelledby="animation-title">
       <h2 id="animation-title">動畫介紹</h2>
       <a class="animation-link" href="https://drive.google.com/uc?id=1-CyMl19jEO2rWZrlGt4Tm6LUKjU37hVp" target="_blank" rel="noopener noreferrer">
@@ -153,7 +139,20 @@
     <footer>門口土地財神® · Earth Wealth God</footer>
   </main>
 
-
-  
+  <script>
+    const v = document.getElementById('draw-video');
+    function setHalfOriginalSize() {
+      if (v.videoWidth && v.videoHeight) {
+        v.style.width = (v.videoWidth / 2) + 'px';
+        v.style.height = 'auto';
+      }
+    }
+    if (v.readyState >= 1) {
+      setHalfOriginalSize();
+    } else {
+      v.addEventListener('loadedmetadata', setHalfOriginalSize, { once: true });
+    }
+  </script>
 </body>
 </html>
+```[cite: 3]
