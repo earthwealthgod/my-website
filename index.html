@@ -145,5 +145,22 @@
 
     <footer>門口土地財神® · Earth Wealth God</footer>
   </main>
+
+  <script>
+    const v = document.getElementById('draw-video');
+    function setHalfOriginalSize() {
+      if (v.videoWidth && v.videoHeight) {
+        v.style.width = (v.videoWidth / 2) + 'px';
+        v.style.height = 'auto';
+      }
+    }
+    if (v.readyState >= 1) {
+      setHalfOriginalSize();
+    } else {
+      v.addEventListener('loadedmetadata', setHalfOriginalSize, { once: true });
+    }
+  </script>
+
+  
 </body>
 </html>
