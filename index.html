@@ -158,6 +158,21 @@
     } else {
       v.addEventListener('loadedmetadata', setHalfOriginalSize, { once: true });
     }
+
+   const g = document.getElementById('gif-3693d');
+    function setHalfGifSize() {
+      if (g.naturalWidth && g.naturalHeight) {
+        g.style.width = (g.naturalWidth / 2) + 'px';
+        g.style.height = 'auto';
+      }
+    }
+    if (g.complete) {
+      setHalfGifSize();
+    } else {
+      g.addEventListener('load', setHalfGifSize, { once: true });
+    }
+    
+    
   </script>
 </body>
 </html>
