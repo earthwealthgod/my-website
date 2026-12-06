@@ -35,9 +35,12 @@
     .subtitle { margin: 8px auto 0; max-width: 650px; color: var(--muted); font-size: 1.05rem; }
     .section { margin: 24px 0; padding: clamp(18px, 4vw, 30px); border: 1px solid var(--line); border-radius: 20px; background: rgba(36,29,20,.88); box-shadow: 0 14px 40px rgba(0,0,0,.2); }
     .section h2 { margin: 0 0 16px; color: var(--gold-light); font-size: 1.35rem; text-align: center; }
-    .mp4-wrap { display: flex; justify-content: center; }
+    .side-by-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: center; }
+    .side-by-side .section { margin: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+    @media (max-width: 640px) { .side-by-side { grid-template-columns: 1fr; } }
+    .mp4-wrap { display: flex; justify-content: center; width: 100%; }
     .mp4-wrap video { display: block; max-width: 100%; height: auto; border-radius: 14px; background: #000; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
-    .gif-wrap { display: flex; justify-content: center; }
+    .gif-wrap { display: flex; justify-content: center; width: 100%; }
     .gif-wrap img { display: block; max-width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
     .animation-link { display: block; width: min(420px, 100%); margin: 0 auto; text-align: center; }
     .animation-link img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.35); transition: transform .2s ease; }
@@ -72,27 +75,21 @@
       <p class="subtitle">וינסנט  + סון + וינג + ייק</p>
     </header>
 
-    <section class="section" aria-label="3692D-draw MP4">
-      <div class="mp4-wrap">
-        <video id="draw-video" autoplay loop muted playsinline controls>
-          <source src="https://raw.githubusercontent.com/earthwealthgod/my-website/main/3692D-draw.mp4" type="video/mp4">
-        </video>
-      </div>
-    </section>
+    <div class="side-by-side">
+      <section class="section" aria-label="3692D-draw MP4">
+        <div class="mp4-wrap">
+          <video id="draw-video" autoplay loop muted playsinline controls>
+            <source src="https://raw.githubusercontent.com/earthwealthgod/my-website/main/3692D-draw.mp4" type="video/mp4">
+          </video>
+        </div>
+      </section>
 
-    <section class="section" aria-label="3693D GIF">
-      <div class="gif-wrap">
-        <img id="gif-3693d" src="https://raw.githubusercontent.com/earthwealthgod/my-website/main/3693D.gif" alt="3693D 動畫" loading="eager">
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="animation-title">
-      <h2 id="animation-title">動畫介紹</h2>
-      <a class="animation-link" href="https://drive.google.com/uc?id=1-CyMl19jEO2rWZrlGt4Tm6LUKjU37hVp" target="_blank" rel="noopener noreferrer">
-        <img src="earthwealthgod-gif.gif" alt="門口土地財神 Earth Wealth God 動畫介紹" loading="eager">
-      </a>
-      <p class="hint">✨ 點擊上方動畫查看詳情 ✨</p>
-    </section>
+      <section class="section" aria-label="3693D GIF">
+        <div class="gif-wrap">
+          <img id="gif-3693d" src="https://raw.githubusercontent.com/earthwealthgod/my-website/main/3693D.gif" alt="3693D 動畫" loading="eager">
+        </div>
+      </section>
+    </div>
 
     <section class="section" aria-labelledby="video-title">
       <h2 id="video-title">YouTube Shorts</h2>
@@ -151,7 +148,7 @@
     const v = document.getElementById('draw-video');
     function setHalfOriginalSize() {
       if (v.videoWidth && v.videoHeight) {
-        v.style.width = (v.videoWidth / 2) + 'px';
+        v.style.width = (v.videoWidth / 4) + 'px';
         v.style.height = 'auto';
       }
     }
@@ -176,4 +173,4 @@
   </script>
 </body>
 </html>
-
+７
